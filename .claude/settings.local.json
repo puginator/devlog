@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:dev.to)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git init:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(basename:*)",
+      "Bash(firecrawl search:*)",
+      "Bash(npm install:*)",
+      "Bash(git rm:*)"
+    ]
+  }
+}
