@@ -10,8 +10,7 @@
       "Bash(git status:*)",
       "Bash(basename:*)",
       "Bash(firecrawl search:*)",
-      "Bash(npm install:*)",
-      "Bash(git rm:*)"
+      "Bash(npm install:*)"
     ]
   }
 }
