@@ -7,7 +7,7 @@
 
 ## Overview
 
-DevPulse is a cross-tool AI agent that monitors a developer's local environment, analyzes code changes via git, and automatically logs engineering wins to Notion using the Notion MCP. It gamifies the developer experience with daily streaks, achievement badges, XP-based leveling, and auto-generated weekly/monthly recap pages — all powered by Claude (Claude Code CLI + Cline in VS Code).
+DevPulse is a global Claude Code CLI agent that monitors a developer's local environment, analyzes code changes via git, and automatically logs engineering wins to Notion using the Notion MCP. It gamifies the developer experience with daily streaks, achievement badges, XP-based leveling, and auto-generated weekly/monthly recap pages — working across any project folder on the machine.
 
 ---
 
@@ -15,7 +15,7 @@ DevPulse is a cross-tool AI agent that monitors a developer's local environment,
 
 - Log coding sessions to Notion with zero friction (one command)
 - Track developer growth over time via XP, levels, streaks, and badges
-- Work across Claude Code CLI and Cline (VS Code) without duplication
+- Work globally across any project folder via Claude Code CLI
 - Auto-generate weekly and monthly recap pages in Notion
 - Qualify for the dev.to Notion MCP Challenge via technical depth and originality
 
@@ -203,17 +203,6 @@ Notion MCP added globally via terminal (run once by user):
 claude mcp add notion --transport sse https://mcp.notion.com/sse
 ```
 
-### Cline / VS Code (global)
-
-- Notion MCP already globally configured in `~/Library/Application Support/Code/User/mcp.json`
-- DevPulse instructions (identical content to `CLAUDE.md`) pasted into: **VS Code Settings → Cline → Custom Instructions**
-- Trigger phrases in `.clinerules` (project file) are defined verbatim to reduce ambiguity:
-  - "Pulse Check" → executes full pulse-check workflow
-  - "Weekly Recap" → executes weekly recap workflow
-  - "Monthly Recap" → executes monthly recap workflow
-- `.clinerules` will be fully replaced (not updated) — the current file is misaligned with this spec
-- "Sync Wins" trigger phrase from the old `.clinerules` is deprecated and not carried forward
-
 ### Project-level permissions (this repo)
 
 `/Users/austinamento/Documents/GitHub/devlog/.claude/settings.local.json` must allow:
@@ -261,7 +250,6 @@ claude mcp add notion --transport sse https://mcp.notion.com/sse
 | `~/.claude/commands/pulse-check.md` | Create | `/pulse-check` slash command |
 | `~/.claude/commands/weekly-recap.md` | Create | `/weekly-recap` slash command |
 | `~/.claude/commands/monthly-recap.md` | Create | `/monthly-recap` slash command |
-| `.clinerules` | Replace entirely | Cline trigger instructions (fully rewritten) |
 | `.claude/settings.local.json` | Update | Add git log, git diff, git status, basename permissions |
 
 ---
@@ -269,7 +257,6 @@ claude mcp add notion --transport sse https://mcp.notion.com/sse
 ## Success Criteria
 
 - [ ] Typing `/pulse-check` in Claude Code logs a session to Notion automatically
-- [ ] Typing "Pulse Check" in Cline logs a session to Notion automatically
 - [ ] Streak increments correctly on consecutive days; resets after a gap
 - [ ] Multiple same-day sessions accumulate XP but don't increment streak
 - [ ] Badges unlock based on correct conditions and are never awarded twice
