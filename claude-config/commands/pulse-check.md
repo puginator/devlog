@@ -70,7 +70,7 @@ Then seed it:
    - Streak Legend (milestone) | Current streak ≥ 14 | 75 XP
    - Tech Specialist | Same technology in 10+ sessions | 75 XP
 
-2. If today is Monday OR this is a fresh DB: generate 3 weekly quests from the pool. Set Deadline = coming Sunday, Week Start Date = most recent Monday (today if Monday).
+2. Generate 3 weekly quests (always, regardless of day — this is DB initialization). Set Deadline = coming Sunday, Week Start Date = most recent Monday (today if Monday).
    - Weekly quest pool to pick from: Ship It (50 XP), Deep Work (50 XP), Consistency Check (50 XP), Stack Master (50 XP), Speed Week (75 XP), Challenge Accepted (50 XP), Daily Grind (75 XP), Polyglot Week (50 XP), Night Shift (50 XP), Project Focus (50 XP), Early Bird (50 XP), Double Down (50 XP), Bug Hunter (50 XP)
    - Exclude titles from last week's Expired rows (query Week Start Date = last Monday). Allow repeats if fewer than 3 non-excluded titles remain.
 
@@ -144,7 +144,7 @@ Update Longest Streak if new Current Streak exceeds it.
 ## Step 9 — Badge Check (28 of 30 badges)
 Compare all badge conditions against updated stats. Identify badges NOT already in Profile Badges Earned (case-insensitive text label match). New badges = conditions met AND not previously earned.
 
-Check all 30 badges EXCEPT Quest Hunter and Quest Master (those are re-checked after Step 9b).
+Check the 28 badges listed in CLAUDE.md that are NOT Quest Hunter or Quest Master (those two are re-checked after Step 9b).
 Badge checks use: post-Step-8 streak value, New Total Sessions from Step 7, Provisional Total XP from Step 7.
 Use in-memory values streak_mult, diff_run_mult, daily_spark_applied from Step 4b for Multiplier badge check.
 
@@ -157,6 +157,8 @@ If any new badges were earned (excluding Quest Hunter/Master), update the Master
 - Set Badges Unlocked to the list of new badge labels earned this session.
 
 ## Step 9b — Quest Evaluation and Final XP
+Set final_xp = provisional_xp as the default (overridden below if quest_bonus > 0).
+
 **Evaluate Active weekly quests** (loaded in Step 3b):
 For each Active weekly quest, check its condition against current session data and Master Dev Log:
 
@@ -219,7 +221,7 @@ Update the Profile row with:
 ## Step 11 — Respond
 Return a high-energy gamer-style message including:
 - 🎮 Session title
-- ⚡ XP breakdown: show multiplier math if any multiplier > 1.0 (e.g. "80 base × 1.5 (streak) + 10 (daily spark) + 50 (quest) = 170 XP") plus total XP
+- ⚡ XP breakdown: show multiplier math if any multiplier > 1.0 (e.g. "80 base × 1.5 (streak) × 1.25 (diff run) + 10 (daily spark) + 50 (quest) = 210 XP") plus total XP
 - 🏆 Current level (with level-up celebration if applicable)
 - 🔥 Current streak
 - 🏅 Any new badges unlocked (with emoji)
