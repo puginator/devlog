@@ -10,7 +10,20 @@
       "Bash(git status:*)",
       "Bash(basename:*)",
       "Bash(firecrawl search:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(git -C /Users/austinamento/Documents/GitHub/devlog log --oneline -3)",
+      "Bash(claude mcp:*)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); mcps = d.get\\(''''mcpServers'''', {}\\); [print\\(k, json.dumps\\(v, indent=2\\)\\) for k,v in mcps.items\\(\\) if ''''notion'''' in k.lower\\(\\)]\")",
+      "Read(//Users/austinamento/.claude/**)",
+      "Bash(python3:*)",
+      "mcp__claude_ai_Notion__notion-search",
+      "mcp__claude_ai_Notion__notion-create-database",
+      "mcp__claude_ai_Notion__notion-create-pages",
+      "mcp__claude_ai_Notion__notion-fetch",
+      "mcp__claude_ai_Notion__notion-update-data-source",
+      "mcp__claude_ai_Notion__notion-update-page",
+      "Skill(commit-commands:commit)",
+      "Skill(commit-commands:commit:*)"
     ]
   }
 }
