@@ -11,12 +11,13 @@ Query all rows where the Date property is between start date and end date (inclu
 ## Step 3 — Calculate Stats
 From the returned rows, calculate:
 - Total sessions in period
-- Total XP earned (sum of Difficulty × 20 for each row)
+- Total XP earned (sum of XP Earned per row; if XP Earned is null, use Difficulty × 20)
 - Most active project (project name with most rows)
 - Highest difficulty session (max Difficulty value and its Session Title)
 - Most used stack (most frequent technology across all Stack values)
 - New badges earned in period (all unique values from Badges Unlocked across rows)
 - Average difficulty across all sessions
+- Tech Breakdown: aggregate all Stack values across rows, count occurrences per technology string, sort by frequency descending. Format as: "TypeScript × 12, React × 8, Python × 3"
 
 ## Step 4 — Read Current Profile
 Search Notion for "DevPulse Profile". Read: Current Streak, Longest Streak, Current Level, Total XP, Total Sessions.
@@ -34,6 +35,8 @@ If NOT found: Create a database called "DevPulse Recaps" with:
 - Top Project (Rich Text)
 - Highlights (Rich Text)
 - Motivation (Rich Text)
+- Tech Breakdown (Rich Text)
+- Growth Narrative (Rich Text)
 
 ## Step 6 — Create Recap Row
 Insert a new row into DevPulse Recaps:
@@ -46,6 +49,8 @@ Insert a new row into DevPulse Recaps:
 - Top Project: most active project name
 - Highlights: bullet list of top wins, most used stack, highest difficulty session, badge unlocks
 - Motivation: a 3-4 sentence high-energy monthly reflection and challenge for next month
+- Tech Breakdown: the ranked tech string from Step 3
+- Growth Narrative: write a 3–4 sentence data-driven analysis of the month. Must reference actual data (difficulty trend over the month, stack evolution, project distribution, streak performance). Must include one longer-term pattern observation (e.g. "Your average difficulty climbed from 2.1 in week 1 to 3.8 in week 4 — a clear sign of growing ambition"). Must end with a specific skill or area to push next month.
 
 ## Step 7 — Respond
 Return a chat summary:
@@ -56,4 +61,6 @@ Return a chat summary:
 - 🔥 Longest streak this month
 - 🛠️ Most used stack
 - 🏅 Badges earned
+- 📈 Growth: the 3–4 sentence monthly growth narrative
+- Link to the Notion recap page (if available from MCP response)
 - The motivational challenge for next month
