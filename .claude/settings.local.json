@@ -23,7 +23,9 @@
       "mcp__claude_ai_Notion__notion-update-data-source",
       "mcp__claude_ai_Notion__notion-update-page",
       "Skill(commit-commands:commit)",
-      "Skill(commit-commands:commit:*)"
+      "Skill(commit-commands:commit:*)",
+      "Bash(git -C /Users/austinamento/Documents/GitHub/devlog status)",
+      "Bash(git remote get-url:*)"
     ]
   }
 }
