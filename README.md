@@ -158,7 +158,7 @@ Replace `ntn_YOUR_TOKEN_HERE` with your Notion integration token.
 Clone this repo and run:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/devlog.git
+git clone https://github.com/puginator/devlog.git
 cd devlog
 chmod +x setup.sh
 ./setup.sh
